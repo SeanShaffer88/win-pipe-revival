@@ -2,9 +2,15 @@
 #include <iostream>
 
 int main(int argc, char** argv) {
+    if (argc == 2 && std::string(argv[1]) == "metadata") {
+        std::cout << "{\"schema_version\":1,\"transport\":\"local Windows named pipe\","
+                  << "\"default_max_message_bytes\":" << win_pipe::default_max_message_size
+                  << ",\"default_timeout_ms\":" << win_pipe::default_timeout_ms << "}\n";
+        return 0;
+    }
     try {
         if (argc < 2 || argc > 3) {
-            std::cerr << "Usage: win_pipe_example receiver|sender [pipe-name]\n";
+            std::cerr << "Usage: win_pipe_example metadata | receiver|sender [pipe-name]\n";
             return 2;
         }
         const std::string mode = argv[1];

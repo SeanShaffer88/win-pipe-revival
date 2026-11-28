@@ -30,6 +30,9 @@ The 0.2.0 release records 24 transport cases and 336 local executions across fiv
 
 ## Use
 
+Run `win_pipe_example.exe metadata` to read the example's default message size
+and timeout as JSON, without naming, opening or connecting to a pipe.
+
 Copy win-pipe.h into your project and compile with C++17. Normal Windows SDK, standard-library and threading support are required; there is no separate win-pipe DLL.
 
 Receiver:
