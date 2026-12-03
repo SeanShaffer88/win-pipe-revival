@@ -11,6 +11,21 @@ function Start-Example([string]$Arguments) {
     $info.RedirectStandardError = $true
     return [Diagnostics.Process]::Start($info)
 }
+$metadataProcess = Start-Example 'metadata'
+try {
+    if (-not $metadataProcess.WaitForExit(3000) -or $metadataProcess.ExitCode -ne 0) {
+        throw 'Example metadata did not exit cleanly'
+    }
+    $metadata = $metadataProcess.StandardOutput.ReadToEnd() | ConvertFrom-Json
+    if ($metadata.schema_version -ne 1 -or $metadata.default_max_message_bytes -ne 1MB -or
+        $metadata.default_timeout_ms -ne 5000 -or $metadataProcess.StandardError.ReadToEnd()) {
+        throw 'Example metadata differed from expected transport defaults'
+    }
+    Write-Output 'PASS local metadata without opening a pipe'
+} finally {
+    if (-not $metadataProcess.HasExited) { $metadataProcess.Kill(); $metadataProcess.WaitForExit() }
+    $metadataProcess.Dispose()
+}
 $pipeName = 'win-pipe-example-smoke-' + [guid]::NewGuid().ToString('N')
 $receiver = $null
 $sender = $null
