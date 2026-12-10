@@ -2,6 +2,19 @@
 
 A Windows-only, single-header C++17 message IPC library derived from [goodtrailer/win-pipe](https://github.com/goodtrailer/win-pipe). ISC licensed; upstream notices are retained. Repository and release history: [SeanShaffer88/win-pipe-revival](https://github.com/SeanShaffer88/win-pipe-revival).
 
+**On this page:** [Start here](#start-here) · [Guide](#help-and-reference)
+
+## Start here
+
+[Download 0.2.0](https://github.com/SeanShaffer88/win-pipe-revival/releases/tag/v0.2.0) · [Header](win-pipe.h) · [PipeLog example](apps/pipelog/README.md) · [ISC license](LICENSE)
+
+## Help and reference
+
+<details>
+<summary>Usage and troubleshooting</summary>
+
+A Windows-only, single-header C++17 message IPC library derived from [goodtrailer/win-pipe](https://github.com/goodtrailer/win-pipe). ISC licensed; upstream notices are retained. Repository and release history: [SeanShaffer88/win-pipe-revival](https://github.com/SeanShaffer88/win-pipe-revival).
+
 [Download 0.2.0](https://github.com/SeanShaffer88/win-pipe-revival/releases/tag/v0.2.0) · [Header](win-pipe.h) · [PipeLog example](apps/pipelog/README.md) · [ISC license](LICENSE)
 
 ## Why this revival exists
@@ -93,6 +106,21 @@ Native Windows message-mode pipe, duplex:
 
 The confirmation is needed because DisconnectNamedPipe can discard unread pipe data. Stalled payloads or handshakes expire within the configured server connection budget, allowing the next client to proceed. There is no persistence, authentication, retransmission, streaming or application-result response.
 
+## PipeLog application integration
+
+The included [PipeLog](apps/pipelog/README.md) collects messages from multiple local processes into a JSONL file. It uses per-request reply pipes and sends an application acknowledgement after flushing the record. The build script compiles it and tests twelve concurrent client processes, Unicode/JSON escaping, acknowledgements and failure behavior in every configuration.
+
+## Failure tests and release status
+
+The dedicated regression binary defines WIN_PIPE_ENABLE_TEST_FAILURES and injects state/event/pipe/thread/buffer acquisition failures. It checks cleanup, propagation and recovery without exhausting OS resources. Production builds omit those hooks; do not mix instrumented and uninstrumented translation units in one binary.
+
+See REVIVAL.md, REVIEW.md and RELEASE_CHECKLIST.md for provenance, review and the scoped release gates. Exact-commit GitHub CI gates release publication; the GitHub release page records its successful run. No upstream support or endorsement is implied.
+
+</details>
+
+<details>
+<summary>Build, tests and automation</summary>
+
 ## Build and test
 
 PowerShell with Visual Studio C++ Build Tools and a Windows SDK installed:
@@ -114,13 +142,4 @@ Build products and JSON evidence go under .build/. Each test runs in its own pro
 
 Run two terminals with the built win_pipe_example.exe receiver and win_pipe_example.exe sender. An optional second argument selects the pipe name.
 
-## PipeLog application integration
-
-The included [PipeLog](apps/pipelog/README.md) collects messages from multiple local processes into a JSONL file. It uses per-request reply pipes and sends an application acknowledgement after flushing the record. The build script compiles it and tests twelve concurrent client processes, Unicode/JSON escaping, acknowledgements and failure behavior in every configuration.
-
-## Failure tests and release status
-
-The dedicated regression binary defines WIN_PIPE_ENABLE_TEST_FAILURES and injects state/event/pipe/thread/buffer acquisition failures. It checks cleanup, propagation and recovery without exhausting OS resources. Production builds omit those hooks; do not mix instrumented and uninstrumented translation units in one binary.
-
-See REVIVAL.md, REVIEW.md and RELEASE_CHECKLIST.md for provenance, review and the scoped release gates. Exact-commit GitHub CI gates release publication; the GitHub release page records its successful run. No upstream support or endorsement is implied.
-
+</details>
